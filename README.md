@@ -32,3 +32,4 @@ bun run check               # typecheck + test + ast-grep
 
 `reset-password` กับ production ใช้ `--remote`
 # lang-and-learn
+# lang-and-learn
