@@ -42,9 +42,11 @@ function Gate() {
   if (me.data === null) return <Login />;
   if (me.data && preferences.data) return <Outlet />;
   const problem = me.error ?? preferences.error;
+  // Offline, a first request fails and a later one is held back. Both are asked again on reconnecting.
+  const offline = !navigator.onLine || me.fetchStatus === "paused" || preferences.fetchStatus === "paused";
   return (
     <Screen>
-      {problem ? <Alert className="py-4">{problem.message}</Alert> : <Status className="py-4">กำลังโหลด…</Status>}
+      {problem && !offline ? <Alert className="py-4">{problem.message}</Alert> : <Status className="py-4">{offline ? "ออฟไลน์อยู่ ต่ออินเทอร์เน็ตแล้วแอปจะโหลดต่อเอง" : "กำลังโหลด…"}</Status>}
     </Screen>
   );
 }
@@ -120,6 +122,9 @@ const onError = (error: Error) => {
   if (error instanceof SignedOutError) queryClient.setQueryData(ME, null);
 };
 const queryClient = new QueryClient({ queryCache: new QueryCache({ onError }), mutationCache: new MutationCache({ onError }) });
+
+// Offline copies of the page and its files. Refused on the LAN, whose certificate is self-signed.
+navigator.serviceWorker?.register("/sw.js").catch(() => {});
 
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={queryClient}>

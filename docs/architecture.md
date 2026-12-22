@@ -410,3 +410,11 @@ Owner แก้ ─▶ เผยแพร่ ─▶ ทุกคน: YouTube IFr
 - [OpenAI pricing](https://developers.openai.com/api/docs/pricing)
 - [Azure pronunciation assessment](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment)
 - [Elysia on Cloudflare Worker](https://elysiajs.com/integrations/cloudflare-worker)
+
+## PWA และ offline
+
+- `apps/web/public/manifest.webmanifest` + `icon-*.png`: ติดตั้งเป็นแอปได้
+- `apps/web/public/sw.js`: เก็บเฉพาะหน้าเปล่า (`index.html`) กับ CSS/JS ใน `/assets`
+  - หน้า: ถาม network ก่อน ใช้ที่เก็บไว้เมื่อ offline
+  - CSS/JS: ใช้ที่เก็บไว้ก่อน (ชื่อไฟล์มี hash)
+  - `/api`, `/ws`, ข้อมูล, font, รูป: ไม่เก็บ
