@@ -12,7 +12,7 @@ const flags = process.argv.slice(2);
 const target = flags.length ? ["--local", ...flags] : ["--remote"];
 
 function d1(where: string[], args: string[]): string {
-  const result = spawnSync("bunx", ["wrangler", "d1", "execute", "leanlang", ...where, "--json", ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const result = spawnSync("bunx", ["wrangler", "d1", "execute", "lang-and-learn", ...where, "--json", ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
   return result.stdout;
 }

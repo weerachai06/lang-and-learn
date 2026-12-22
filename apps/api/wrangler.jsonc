@@ -7,7 +7,8 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*", "/ws/*"]
   },
-  "d1_databases": [{ "binding": "DB", "database_name": "leanlang", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  // preview_database_id names the database on this machine. It keeps the id the local data was made under.
+  "d1_databases": [{ "binding": "DB", "database_name": "lang-and-learn", "database_id": "7e27dfcf-68a5-471a-b55a-a4334f0a2267", "preview_database_id": "00000000-0000-0000-0000-000000000000" }],
   "durable_objects": { "bindings": [{ "name": "SESSION", "class_name": "SessionDO" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SessionDO"] }],
   // AUTH_SECRET, SIGNUP_CODE and GEMINI_API_KEY are secrets and are not set here.

@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | สมัคร Workers Paid ใน dashboard | |
 | 2 | `bunx wrangler login` | |
-| 3 | `bunx wrangler d1 create leanlang --location apac` | เอา `database_id` ใส่ `wrangler.jsonc` |
+| 3 | `bunx wrangler d1 create lang-and-learn --location apac` | เอา `database_id` ใส่ `wrangler.jsonc` |
 | 4 | `bun run deploy` | check → build → migrate → deploy |
 | 5 | `bunx wrangler secret put GEMINI_API_KEY` | ทำซ้ำกับ `AUTH_SECRET`, `SIGNUP_CODE` |
 | 6 | `bun run push-data` | ย้ายข้อมูลจากเครื่อง **ก่อนสมัครบัญชีบนเว็บ** |

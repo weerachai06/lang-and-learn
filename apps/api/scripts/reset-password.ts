@@ -33,6 +33,6 @@ const sql = [
   `SELECT count(*) AS found FROM auth_user WHERE email = ${quote(email.toLowerCase())}`,
 ].join("; ");
 const target = flags.includes("--remote") ? ["--remote"] : ["--local", ...flags];
-const result = spawnSync("bunx", ["wrangler", "d1", "execute", "leanlang", ...target, "--json", "--command", sql], { encoding: "utf8" });
+const result = spawnSync("bunx", ["wrangler", "d1", "execute", "lang-and-learn", ...target, "--json", "--command", sql], { encoding: "utf8" });
 if (result.status !== 0) throw new Error(result.stderr || result.stdout);
 console.log(/"found":\s*1/.test(result.stdout) ? "เปลี่ยนแล้ว และ sign-out ทุกเครื่องแล้ว" : "ไม่พบอีเมลนี้");
