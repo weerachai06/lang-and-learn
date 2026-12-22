@@ -23,3 +23,18 @@
 `bun run deploy`
 
 ย้อน code: `bunx wrangler rollback` (ไม่ย้อน database)
+
+## CI/CD (GitHub Actions)
+
+`.github/workflows/ci.yml`
+
+- ทุก pull request และทุก push เข้า `main`: check และ build
+- push เข้า `main`: deploy ต่อ เมื่อเปิดใช้แล้ว
+
+เปิดใช้ deploy หลังทำ "ครั้งแรก" เสร็จ (ต้องมี `database_id` จริงใน `wrangler.jsonc`)
+
+1. สร้าง API token ใน Cloudflare จาก template **Edit Cloudflare Workers** แล้วเพิ่มสิทธิ์ **D1: Edit**
+2. `gh secret set CLOUDFLARE_API_TOKEN` และ `gh secret set CLOUDFLARE_ACCOUNT_ID`
+3. `gh variable set DEPLOY --body true`
+
+Secret ของแอป (`GEMINI_API_KEY`, `AUTH_SECRET`, `SIGNUP_CODE`) อยู่ที่ Cloudflare ไม่ต้องใส่ใน GitHub
