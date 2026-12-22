@@ -1,0 +1,15 @@
+{
+  "name": "leanlang",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/ws/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "leanlang", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "durable_objects": { "bindings": [{ "name": "SESSION", "class_name": "SessionDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SessionDO"] }],
+  // AUTH_SECRET, SIGNUP_CODE and GEMINI_API_KEY are secrets and are not set here.
+  "vars": { "VOICE_MODEL": "models/gemini-4-live", "TEXT_MODEL": "gemini-3.6-flash" }
+}

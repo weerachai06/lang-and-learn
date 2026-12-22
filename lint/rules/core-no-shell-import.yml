@@ -1,0 +1,15 @@
+id: core-no-shell-import
+language: Tsx
+severity: error
+message: core ต้อง pure ห้าม import shell, framework หรือ runtime (docs/architecture.md §4)
+files: ['packages/core/**']
+ignores: ['**/*.test.ts', '**/*.test.tsx', '**/node_modules/**']
+rule:
+  kind: string
+  regex: ^["'](((\.\./)+|.*/)apps/|@[\w-]+/(api|web)["'/]|elysia|@elysiajs/|react["'/]|react-dom|cloudflare:|node:|bun["':]|@google/)
+  any:
+    - inside: { kind: import_statement, field: source }
+    - inside: { kind: export_statement, field: source }
+    - inside:
+        kind: arguments
+        inside: { kind: call_expression, has: { field: function, regex: ^(import|require)$ } }

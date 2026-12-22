@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@leanlang/ui/theme.css";
+
+/* The mouth drawing belongs to this app only. */
+:root {
+  --mouth-skin: #e9b99a;
+  --mouth-shadow: #7a3b2a;
+  --mouth-nostril: #8a4a38;
+  --mouth-crease: #b9795c;
+  --mouth-inside: #35090f;
+  --mouth-seam: #6d202c;
+  --mouth-shine: #ffffff;
+  --mouth-tooth: #f7f2e7;
+  --mouth-tooth-edge: #c9bfa9;
+  --mouth-tongue: #c95d69;
+  --mouth-upper-top: #b4525c;
+  --mouth-upper-bottom: #9c3f4c;
+  --mouth-lower-top: #ab4753;
+  --mouth-lower-middle: #cf6e75;
+  --mouth-lower-bottom: #b9575f;
+}
+
+@layer components {
+  /* Parts of the mouth drawing */
+  .mouth .skin { fill: var(--mouth-skin); }
+  .mouth .nostril { fill: var(--mouth-nostril); }
+  .mouth .crease { fill: none; stroke: var(--mouth-crease); stroke-width: 2.5; stroke-linecap: round; }
+  .mouth .faint { opacity: 0.5; }
+  .mouth .hole { fill: var(--mouth-inside); }
+  .mouth .seam { fill: none; stroke: var(--mouth-seam); stroke-width: 1.6; stroke-linejoin: round; }
+  .mouth .shine { fill: var(--mouth-shine); opacity: 0.2; }
+  .mouth .tooth { fill: var(--mouth-tooth); stroke: var(--mouth-tooth-edge); stroke-width: 0.8; }
+  .mouth .tongue { fill: var(--mouth-tongue); }
+}
+

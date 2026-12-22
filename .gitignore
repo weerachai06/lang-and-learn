@@ -1,0 +1,7 @@
+node_modules
+.wrangler
+dist
+.dev.vars
+.auth-secret
+.signup-code
+.lan-qr.png

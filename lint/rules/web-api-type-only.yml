@@ -1,0 +1,21 @@
+id: web-api-type-only
+language: Tsx
+severity: error
+message: web ใช้ได้แค่ type จาก api ให้เขียน `import type` (Eden) ส่วนค่าที่ใช้ร่วมกันอยู่ใน packages/contracts
+files: ['apps/web/**']
+ignores: ['**/node_modules/**']
+rule:
+  kind: string
+  regex: ^["'](@[\w-]+/api["'/]|.*apps/api|(\.\./){2,}api["'/])
+  any:
+    - inside:
+        kind: import_statement
+        field: source
+        not: { regex: '^import\s+type\b' }
+    - inside:
+        kind: export_statement
+        field: source
+        not: { regex: '^export\s+type\b' }
+    - inside:
+        kind: arguments
+        inside: { kind: call_expression, has: { field: function, regex: ^(import|require)$ } }

@@ -1,0 +1,25 @@
+# Deploy ขึ้น Cloudflare
+
+ต้องใช้แพ็ก **Workers Paid**: การ hash รหัสผ่านใช้ CPU เกินแพ็กฟรี (10 ms)
+
+## ครั้งแรก (รันใน `apps/api`)
+
+| # | ทำ | หมายเหตุ |
+|---|---|---|
+| 1 | สมัคร Workers Paid ใน dashboard | |
+| 2 | `bunx wrangler login` | |
+| 3 | `bunx wrangler d1 create leanlang --location apac` | เอา `database_id` ใส่ `wrangler.jsonc` |
+| 4 | `bun run deploy` | check → build → migrate → deploy |
+| 5 | `bunx wrangler secret put GEMINI_API_KEY` | ทำซ้ำกับ `AUTH_SECRET`, `SIGNUP_CODE` |
+| 6 | `bun run push-data` | ย้ายข้อมูลจากเครื่อง **ก่อนสมัครบัญชีบนเว็บ** |
+| 7 | sign in ด้วยบัญชีเดิม แล้วลองคุยเสียงและแปลวิดีโอ | |
+
+- `AUTH_SECRET` ใช้ชุดใหม่ (`openssl rand -hex 32`) `SIGNUP_CODE` ใช้ค่าที่ยาว
+- ก่อนใส่ secret ครบ การสมัครและ sign in ใช้ไม่ได้
+- ถ้าไม่ย้ายข้อมูล: ข้ามข้อ 6 แล้วสมัครทันที บัญชีแรกเป็น Owner
+
+## ครั้งต่อไป
+
+`bun run deploy`
+
+ย้อน code: `bunx wrangler rollback` (ไม่ย้อน database)

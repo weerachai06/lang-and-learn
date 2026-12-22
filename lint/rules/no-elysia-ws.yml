@@ -1,0 +1,8 @@
+id: no-elysia-ws
+language: Tsx
+severity: error
+message: Elysia ใช้กับ HTTP เท่านั้น WebSocket เข้า Durable Object ตรง (docs/architecture.md §6)
+files: ['apps/api/**']
+ignores: ['**/node_modules/**']
+rule:
+  pattern: $APP.ws($$$)

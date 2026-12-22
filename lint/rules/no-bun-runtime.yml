@@ -1,0 +1,12 @@
+id: no-bun-runtime
+language: Tsx
+severity: error
+message: production รันบน workerd ไม่ใช่ Bun (docs/architecture.md §6)
+files: ['apps/api/**', 'packages/**']
+ignores: ['**/*.test.ts', '**/*.test.tsx', '**/node_modules/**']
+rule:
+  any:
+    - pattern: Bun.$P
+    - kind: string
+      regex: ^["']bun["':]
+      inside: { kind: import_statement, field: source }

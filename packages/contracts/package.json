@@ -1,0 +1,6 @@
+{
+  "name": "@leanlang/contracts",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" }
+}

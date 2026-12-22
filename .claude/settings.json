@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(rm -r -f *)",
+      "Bash(rm -f -r *)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)",
+      "Bash(chmod -R 777 *)",
+      "Bash(dd *)",
+      "Bash(mkfs*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/.dev.vars*)"
+    ],
+    "ask": [
+      "Bash(rm -r *)",
+      "Bash(rm -R *)",
+      "Bash(git push*)",
+      "Bash(git checkout -- *)",
+      "Bash(git restore *)",
+      "Bash(git branch -D *)",
+      "Bash(*wrangler deploy*)",
+      "Bash(*wrangler delete*)",
+      "Bash(*wrangler secret *)",
+      "Bash(*wrangler d1 *--remote*)",
+      "Bash(*wrangler r2 *delete*)",
+      "Bash(bun run deploy*)",
+      "Bash(*npm publish*)",
+      "Bash(*bun publish*)"
+    ]
+  }
+}

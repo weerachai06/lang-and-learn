@@ -1,0 +1,182 @@
+/* Design tokens in three layers: primitive → semantic → component. See docs/design-system.md.
+   Import after "tailwindcss". */
+@source "./";
+
+/* 1. Primitive: raw values. Components never use these directly. */
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --gray-100: #f5f5f5;
+  --gray-200: #dbdbdb;
+  --gray-400: #a8a8a8;
+  --gray-500: #737373;
+  --gray-600: #666666;
+  --gray-800: #262626;
+  --gray-900: #121212;
+  --blue-300: #4db5ff;
+  --blue-700: #0069c2;
+  --red-300: #ff8a94;
+  --red-700: #c4122f;
+}
+
+/* 2. Semantic: what a colour is for. light-dark() is the only theme switch. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(var(--white), var(--black));
+  --fg: light-dark(var(--gray-900), var(--gray-100));
+  --card: light-dark(var(--white), var(--gray-900));
+  --muted: light-dark(var(--gray-600), var(--gray-400));
+  /* Decorative edges. Anything the user types or presses into uses --control. */
+  --line: light-dark(var(--gray-200), var(--gray-800));
+  --control: var(--gray-500);
+  --primary: light-dark(var(--blue-700), var(--blue-300));
+  --on-primary: light-dark(var(--white), var(--black));
+  --danger: light-dark(var(--red-700), var(--red-300));
+}
+
+/* 3. Component: only where a part differs from the semantic set. */
+:root {
+  --switch-thumb: var(--white);
+  --motion-fast: 150ms;
+  --motion-enter: 250ms;
+  --motion-sheet: 300ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --scrim: rgb(0 0 0 / 0.5);
+}
+
+/* What Tailwind can generate classes from. The default palette is removed on purpose. */
+/* Room for two columns: a desktop window, or a phone turned sideways. */
+@custom-variant wide (@media (orientation: landscape) and (min-width: 40rem));
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
+
+  /* Plex covers Thai and Latin. Korean uses the device's font: the web font is about 25 MB. */
+  --font-sans: "IBM Plex Sans Thai", system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.5;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-sheet: 1.25rem;
+  --spacing-touch: 3rem;
+  --container-screen: 30rem;
+}
+
+@layer base {
+  html {
+    accent-color: var(--primary);
+    background: var(--bg);
+    color: var(--fg);
+    scroll-padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+  body { overflow-wrap: break-word; }
+  h1, legend { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+}
+
+@layer components {
+  /* One look everywhere: only Safari draws `switch` natively. */
+  .switch {
+    appearance: none;
+    inline-size: 2.75rem;
+    block-size: 1.5rem;
+    border-radius: 1rem;
+    background: radial-gradient(circle closest-side, var(--switch-thumb) 80%, transparent 85%) left / 1.5rem 100% no-repeat var(--muted);
+    cursor: pointer;
+    transition: background-position var(--motion-fast) var(--motion-ease), background-color var(--motion-fast);
+  }
+  .switch:checked { background-position: right; background-color: var(--primary); }
+  @media (forced-colors: active) { .switch { appearance: auto; } }
+
+  /* Bottom sheet. Position is explicit so it holds while the exit runs, after :modal stops matching. */
+  .sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0 auto;
+    inline-size: 100%;
+    max-inline-size: var(--container-screen);
+    max-block-size: 92dvh;
+    grid-auto-rows: max-content;
+    gap: 1rem;
+    border: 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+    background: var(--card);
+    color: var(--fg);
+    overscroll-behavior: contain;
+    translate: 0 100%;
+    transition: translate var(--motion-sheet) var(--motion-ease), overlay var(--motion-sheet), display var(--motion-sheet);
+    transition-behavior: allow-discrete;
+  }
+  .sheet[open] {
+    display: grid;
+    translate: 0 0;
+    @starting-style { translate: 0 100%; }
+  }
+  .sheet::backdrop {
+    background-color: transparent;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition: background-color var(--motion-sheet), overlay var(--motion-sheet), display var(--motion-sheet);
+    transition-behavior: allow-discrete;
+  }
+  .sheet[open]::backdrop {
+    background-color: var(--scrim);
+    @starting-style { background-color: transparent; }
+  }
+
+  /* Toasts sit above the tab bar and let taps through around them. */
+  .toaster {
+    position: fixed;
+    inset: auto 0 calc(5rem + env(safe-area-inset-bottom)) 0;
+    margin: 0 auto;
+    inline-size: min(100% - 2rem, var(--container-screen));
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--fg);
+    overflow: visible;
+  }
+  .toaster:popover-open { display: grid; gap: .5rem; }
+
+  /* The tab bar stays put while the page above it slides. */
+  .tabbar { view-transition-name: tabbar; }
+
+  /* Something new arriving */
+  .rise { animation: rise var(--motion-enter) var(--motion-ease) both; }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 0.75rem; } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Page changes slide towards the direction of travel. */
+html:active-view-transition-type(forward)::view-transition-old(root) { animation: leave-left var(--motion-sheet) var(--motion-ease) both; }
+html:active-view-transition-type(forward)::view-transition-new(root) { animation: enter-right var(--motion-sheet) var(--motion-ease) both; }
+html:active-view-transition-type(backward)::view-transition-old(root) { animation: leave-right var(--motion-sheet) var(--motion-ease) both; }
+html:active-view-transition-type(backward)::view-transition-new(root) { animation: enter-left var(--motion-sheet) var(--motion-ease) both; }
+@keyframes leave-left { to { opacity: 0; translate: -30% 0; } }
+@keyframes leave-right { to { opacity: 0; translate: 30% 0; } }
+@keyframes enter-right { from { opacity: 0; translate: 30% 0; } }
+@keyframes enter-left { from { opacity: 0; translate: -30% 0; } }
+
+/* Reduced motion keeps short fades and drops the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation-name: fade; }
+  .switch { transition: none; }
+  .sheet, .sheet[open] { translate: none; }
+  .sheet { opacity: 0; transition: opacity 100ms, overlay 100ms, display 100ms; transition-behavior: allow-discrete; }
+  .sheet[open] { opacity: 1; @starting-style { opacity: 0; } }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

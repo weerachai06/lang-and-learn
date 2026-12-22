@@ -1,0 +1,5 @@
+ruleDirs:
+  - lint/rules
+# parse ทุกไฟล์ด้วย Tsx เพื่อให้ rule เดียวครอบ .ts และ .tsx
+languageGlobs:
+  Tsx: ['*.ts', '*.tsx']

@@ -1,0 +1,20 @@
+id: core-no-io
+language: Tsx
+severity: error
+message: core ห้ามอ่านเวลา, random, network หรือ timer ให้ส่งค่าเข้ามาเป็น argument (docs/architecture.md §4)
+files: ['packages/core/**']
+ignores: ['**/*.test.ts', '**/*.test.tsx', '**/node_modules/**']
+rule:
+  any:
+    - pattern: fetch($$$)
+    - pattern: globalThis.$P
+    - pattern: new WebSocket($$$)
+    - pattern: Date.now
+    - pattern: new Date()
+    - pattern: Date()
+    - pattern: Math.random
+    - pattern: crypto.randomUUID
+    - pattern: crypto.getRandomValues
+    - pattern: performance.now
+    - pattern: setTimeout($$$)
+    - pattern: setInterval($$$)

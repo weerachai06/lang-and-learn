@@ -1,0 +1,23 @@
+{
+  "name": "@leanlang/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./http": "./src/http.ts"
+  },
+  "scripts": {
+    "secrets": "test -s .auth-secret || openssl rand -hex 32 > .auth-secret; test -s .signup-code || openssl rand -hex 5 > .signup-code",
+    "dev": "bun run secrets && wrangler dev --ip 127.0.0.1 --port 8790 --var \"AUTH_SECRET:$(cat .auth-secret)\" --var \"SIGNUP_CODE:$(cat .signup-code)\"",
+    "lan": "bun run secrets && wrangler dev --ip 0.0.0.0 --port 3000 --local-protocol https --var \"AUTH_SECRET:$(cat .auth-secret)\" --var \"SIGNUP_CODE:$(cat .signup-code)\"",
+    "deploy": "bun run --cwd ../.. check && bun run --cwd ../.. build && wrangler d1 migrations apply leanlang --remote && wrangler deploy",
+    "push-data": "bun scripts/push-data.ts",
+    "reset-password": "bun scripts/reset-password.ts",
+    "db:migrate": "wrangler d1 migrations apply leanlang --local",
+    "qr": "osascript -l JavaScript scripts/qr.js $(ipconfig getifaddr $(route -n get default | awk '/interface:/{print $2}')) && open .lan-qr.png"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.31",
+    "drizzle-orm": "^0.45.4",
+    "elysia": "1.4.34"
+  }
+}
