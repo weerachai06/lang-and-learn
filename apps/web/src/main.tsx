@@ -14,6 +14,7 @@ import { Home } from "./routes/home.tsx";
 import { Login } from "./routes/login.tsx";
 import { NewScenario } from "./routes/new-scenario.tsx";
 import { Profile } from "./routes/profile.tsx";
+import { ResetPassword } from "./routes/reset-password.tsx";
 import { Share } from "./routes/share.tsx";
 import { VideoScreen } from "./routes/video.tsx";
 import { NewVideo, Videos } from "./routes/videos.tsx";
@@ -58,6 +59,13 @@ const share = createRoute({
   path: "/share/$shareId",
   component: () => <Share shareId={share.useParams().shareId} />,
 });
+// Where the link in a reset mail ends up. Public: whoever forgot the password cannot sign in.
+const resetPassword = createRoute({
+  getParentRoute: () => root,
+  path: "/reset-password",
+  validateSearch: (search: Record<string, unknown>): { token?: string } => (typeof search.token === "string" ? { token: search.token } : {}),
+  component: () => <ResetPassword token={resetPassword.useSearch().token} />,
+});
 const home = createRoute({
   getParentRoute: () => app,
   path: "/",
@@ -101,7 +109,7 @@ const video = createRoute({
   component: () => <VideoScreen key={video.useParams().videoId} videoId={video.useParams().videoId} />,
 });
 
-const router = createRouter({ routeTree: root.addChildren([share, app.addChildren([home, newScenario, call, history, historyDetail, profile, videos, newVideo, video])]), defaultViewTransition: {
+const router = createRouter({ routeTree: root.addChildren([share, resetPassword, app.addChildren([home, newScenario, call, history, historyDetail, profile, videos, newVideo, video])]), defaultViewTransition: {
     types: ({ fromLocation, toLocation, pathChanged }) => {
       // Tabs switch at once. Only going into a screen, or back out of it, slides.
       const depth = (path: string) => (/^\/((history|videos|call)\/|new$)/.test(path) ? 1 : 0);

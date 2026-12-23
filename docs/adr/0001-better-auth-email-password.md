@@ -9,5 +9,7 @@
 
 ## Consequences
 
+- เรื่องไม่มีบริการส่งอีเมล ถูกแก้โดย [ADR-0002](0002-email-verification-and-reset.md)
+
 - เราดูแลรหัสผ่านเอง (hash ด้วย `scrypt` ของ library) และการลืมรหัสต้องให้เจ้าของ reset
 - `scrypt` อาจเกิน CPU 10 ms ของ Workers free plan ยังไม่ได้วัดจนกว่าจะ deploy

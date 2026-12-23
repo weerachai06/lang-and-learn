@@ -11,6 +11,7 @@
   "d1_databases": [{ "binding": "DB", "database_name": "lang-and-learn", "database_id": "7e27dfcf-68a5-471a-b55a-a4334f0a2267", "preview_database_id": "00000000-0000-0000-0000-000000000000" }],
   "durable_objects": { "bindings": [{ "name": "SESSION", "class_name": "SessionDO" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SessionDO"] }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@petch-dev.dev"] }],
   // AUTH_SECRET, SIGNUP_CODE and GEMINI_API_KEY are secrets and are not set here.
   "vars": { "VOICE_MODEL": "models/gemini-4-live", "TEXT_MODEL": "gemini-3.6-flash" }
 }

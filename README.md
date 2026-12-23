@@ -10,6 +10,7 @@ bun run db:migrate
 
 `bun run dev` หรือ `lan` ครั้งแรกจะสร้าง `apps/api/.auth-secret` และ `apps/api/.signup-code` ให้
 รหัสสมัครอยู่ใน `.signup-code` (แก้เป็นค่าที่ต้องการได้ แล้ว restart)
+ในเครื่องไม่ส่งอีเมลจริง ลิงก์ยืนยันและตั้งรหัสใหม่พิมพ์อยู่ใน terminal
 
 **บัญชีแรกที่สมัครจะได้ประวัติที่มีอยู่เดิม** สมัครของตัวเองก่อนแจกรหัส
 
@@ -19,7 +20,7 @@ bun run db:migrate
 bun run dev                 # http://127.0.0.1:8790
 bun run build && cd apps/api && bun run lan   # มือถือ (Wi-Fi เดียวกัน); รันทีละตัวกับ dev
 cd apps/api && bun run qr   # QR สำหรับมือถือ
-cd apps/api && bun run reset-password <email>   # ลืมรหัสผ่าน
+cd apps/api && bun run reset-password <email>   # ทางสำรองเมื่ออีเมลไม่ถึง
 bun run check               # typecheck + test + ast-grep
 ```
 

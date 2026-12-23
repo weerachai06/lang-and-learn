@@ -40,6 +40,14 @@ _Avoid_: lesson, clip
 หนึ่งบรรทัดของ Video: เวลาเริ่ม ข้อความเกาหลี และคำแปลไทย
 _Avoid_: transcript, subtitle (Transcript ใช้กับบทสนทนาใน Session เท่านั้น)
 
+**Reset link (ลิงก์ตั้งรหัสใหม่)**:
+ที่อยู่ที่ส่งไปทางอีเมลของ Learner เพื่อให้ตั้งรหัสผ่านใหม่เอง ใช้ได้ครั้งเดียว
+_Avoid_: invite, magic link
+
+**Verification link (ลิงก์ยืนยันอีเมล)**:
+ที่อยู่ที่ส่งไปทางอีเมลตอนสมัคร เพื่อยืนยันว่าอีเมลนั้นเป็นของคนสมัครจริง
+_Avoid_: activation link, magic link
+
 **Share link**:
 ที่อยู่ของ Video ที่เผยแพร่แล้ว ใครได้ไปก็ดูได้โดยไม่ต้องเป็น Learner
 _Avoid_: public page, invite

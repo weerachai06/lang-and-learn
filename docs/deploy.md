@@ -8,6 +8,7 @@
 |---|---|---|
 | 1 | สมัคร Workers Paid ใน dashboard | |
 | 2 | `bunx wrangler login` | |
+| 2.1 | dashboard → Email Service → Email Sending → onboard `petch-dev.dev` | ต้องทำก่อน deploy ไม่งั้นบัญชีใหม่ยืนยันอีเมลไม่ได้ |
 | 3 | `bunx wrangler d1 create lang-and-learn --location apac` | เอา `database_id` ใส่ `wrangler.jsonc` |
 | 4 | `bun run deploy` | check → build → migrate → deploy |
 | 5 | `bunx wrangler secret put GEMINI_API_KEY` | ทำซ้ำกับ `AUTH_SECRET`, `SIGNUP_CODE` |

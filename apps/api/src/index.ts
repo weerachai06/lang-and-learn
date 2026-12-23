@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { readPreferences } from "../../../packages/core/src/index.ts";
+import { mailer } from "./adapters/mail.ts";
 import { findPreferences, findScenario, findSession, insertScenario, listScenarios, listSessions, savePreferences } from "./adapters/d1.ts";
 import { createAuth, learnerOf } from "./auth.ts";
 import type { Env } from "./env.ts";
@@ -41,7 +42,7 @@ export default {
     const origin = request.headers.get("origin");
     if (origin && origin !== url.origin) return new Response("Forbidden", { status: 403 });
 
-    const auth = createAuth(env, env.DB, url.origin);
+    const auth = createAuth(env, env.DB, url.origin, mailer(env));
     if (url.pathname.startsWith("/api/auth/")) {
       return auth ? auth.handler(request) : new Response("AUTH_SECRET is not set", { status: 500 });
     }

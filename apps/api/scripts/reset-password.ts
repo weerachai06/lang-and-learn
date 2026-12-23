@@ -1,4 +1,4 @@
-// Sets a new password and signs that learner out everywhere.
+// Sets a new password, marks the email verified and signs that learner out everywhere.
 // Usage: bun run reset-password <email> [--remote]
 import { spawnSync } from "node:child_process";
 import { createInterface } from "node:readline";
@@ -30,6 +30,8 @@ const user = `(SELECT id FROM auth_user WHERE email = ${quote(email.toLowerCase(
 const sql = [
   `UPDATE auth_account SET password = ${quote(await hashPassword(password))} WHERE providerId = 'credential' AND userId = ${user}`,
   `DELETE FROM auth_session WHERE userId = ${user}`,
+  // Also the way in for someone whose verification mail never arrives.
+  `UPDATE auth_user SET emailVerified = 1 WHERE email = ${quote(email.toLowerCase())}`,
   `SELECT count(*) AS found FROM auth_user WHERE email = ${quote(email.toLowerCase())}`,
 ].join("; ");
 const target = flags.includes("--remote") ? ["--remote"] : ["--local", ...flags];

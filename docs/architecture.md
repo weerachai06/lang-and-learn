@@ -345,7 +345,7 @@ M4         pronunciation score · รากศัพท์
 ## Learner และ sign-in (2026-12-22)
 
 ```
-request ─┬─ /api/auth/*  → Better Auth (สมัคร, sign-in, sign-out)
+request ─┬─ /api/auth/*  → Better Auth (สมัคร, ยืนยันอีเมล, sign-in, sign-out, ตั้ง/เปลี่ยนรหัสผ่าน)
          └─ อื่น ๆ        → gate: cookie → learner id (ไม่มี = 401)
                               └─ ใส่ header x-learner-id (เขียนทับเสมอ) ─▶ Elysia / SessionDO
 ```
@@ -358,6 +358,8 @@ request ─┬─ /api/auth/*  → Better Auth (สมัคร, sign-in, sign-o
 
 - ข้อมูลก่อนมี sign-in (`learner_id` ว่าง) เป็นของบัญชีแรกที่สมัคร
 - สมัครต้องมี `SIGNUP_CODE`; ไม่ตั้ง `AUTH_SECRET` = เข้าไม่ได้เลย
+- ต้องยืนยันอีเมลก่อน sign-in; ลิงก์ยืนยันและลิงก์ตั้งรหัสใหม่อายุ 1 ชั่วโมง (`docs/adr/0002`)
+- ตั้งรหัสใหม่ = sign-out ทุกเครื่อง; เปลี่ยนรหัสใน `/me` = sign-out เครื่องอื่น
 - cookie 90 วัน ต่ออายุเมื่อเปิดแอป
 - Level (ง่าย/กลาง/ยาก แยกตามภาษา) ใส่ใน prompt ตอนสร้าง Session
 - เปิด rate limit ของ Better Auth ไว้ (sign-in/สมัคร 3 ครั้งต่อ 10 วินาที) แต่เก็บใน memory ต่อ isolate จึงกันการเดารหัสได้ไม่เต็มที่

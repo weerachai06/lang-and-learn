@@ -11,4 +11,8 @@ export type Env = {
   AUTH_SECRET?: string;
   /** Needed to create an account. */
   SIGNUP_CODE?: string;
+  /** Sends the verification and password reset mails. */
+  EMAIL?: SendEmail;
+  /** Dev only: print mails instead of sending them. */
+  MAIL_LOG?: string;
 };
