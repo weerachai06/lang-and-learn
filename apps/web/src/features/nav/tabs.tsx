@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { segment } from "@leanlang/ui";
+import { segment } from "@learnlang/ui";
 import type { Lang } from "../../../../../packages/contracts/src/index.ts";
 
 /** The three groups of the app, with the addresses that belong to each. */

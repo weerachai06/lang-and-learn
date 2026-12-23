@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, useSyncExternalStore, type SubmitEvent } from "react";
-import { Alert, Button, cardGrid, ChoiceCard, ChoiceGroup, Dock, link, Loading, Screen, SectionNav, TopBar } from "@leanlang/ui";
+import { Alert, Button, cardGrid, ChoiceCard, ChoiceGroup, Dock, link, Loading, Screen, SectionNav, TopBar } from "@learnlang/ui";
 import { LANGS, type Lang } from "../../../../packages/contracts/src/index.ts";
 import { PracticeNav, tabs } from "../features/nav/tabs.tsx";
 import { LANG_NAMES, LEVEL_NAMES } from "../features/preferences/names.ts";

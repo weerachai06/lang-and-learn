@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { SubmitEvent } from "react";
-import { Alert, Button, Dock, iconLink, Screen, TextArea, TextField, TopBar } from "@leanlang/ui";
+import { Alert, Button, Dock, iconLink, Screen, TextArea, TextField, TopBar } from "@learnlang/ui";
 import { LIMITS, type Lang } from "../../../../packages/contracts/src/index.ts";
 import { tabs } from "../features/nav/tabs.tsx";
 import { LANG_NAMES } from "../features/preferences/names.ts";

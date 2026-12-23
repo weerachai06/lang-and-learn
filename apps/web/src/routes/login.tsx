@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import { Alert, Button, Dock, hint, Screen, Switch, TextField, TopBar } from "@leanlang/ui";
+import { Alert, Button, Dock, hint, Screen, Switch, TextField, TopBar } from "@learnlang/ui";
 import { useSignIn } from "../features/auth/queries.ts";
 
 export function Login() {

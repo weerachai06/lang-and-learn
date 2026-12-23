@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Button, ChoiceGroup, Screen, Section, TextField, TopBar } from "@leanlang/ui";
+import { Alert, Button, ChoiceGroup, Screen, Section, TextField, TopBar } from "@learnlang/ui";
 import { LANGS, LEVELS, SILENCE_MS } from "../../../../packages/contracts/src/index.ts";
 import { useMe, useSignOut } from "../features/auth/queries.ts";
 import { tabs } from "../features/nav/tabs.tsx";

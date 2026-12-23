@@ -1,13 +1,13 @@
 {
-  "name": "@leanlang/web",
+  "name": "@learnlang/web",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "vite build"
   },
   "devDependencies": {
-    "@leanlang/api": "workspace:*",
-    "@leanlang/ui": "workspace:*",
+    "@learnlang/api": "workspace:*",
+    "@learnlang/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

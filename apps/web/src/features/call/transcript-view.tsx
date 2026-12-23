@@ -1,4 +1,4 @@
-import { Bubble } from "@leanlang/ui";
+import { Bubble } from "@learnlang/ui";
 import { useEffect, useRef, useState } from "react";
 import { MouthDialog } from "../pronunciation/mouth-dialog.tsx";
 import { stopSpeech } from "../pronunciation/speech.ts";

@@ -1,4 +1,4 @@
-# LeanLang: Architecture (ฉบับร่าง รอ review)
+# LearnLang: Architecture (ฉบับร่าง รอ review)
 
 วันที่: 2026-12-22 · สถานะ: M1 เขียนแล้ว (ยังไม่ deploy)
 
@@ -162,7 +162,7 @@ turn จบ ──▶ DO storage (turn + resumption handle)
 ## 4. Functional Core / Imperative Shell
 
 ```
-leanlang/
+learnlang/
 ├─ packages/
 │  ├─ core/            ◀ pure ล้วน ไม่มี I/O
 │  │  ├─ session/        (state, event) → [state, effects]

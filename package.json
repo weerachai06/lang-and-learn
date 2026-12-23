@@ -1,5 +1,5 @@
 {
-  "name": "leanlang",
+  "name": "learnlang",
   "private": true,
   "type": "module",
   "workspaces": ["packages/*", "apps/*"],

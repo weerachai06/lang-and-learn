@@ -1,6 +1,6 @@
 import { Link, useBlocker } from "@tanstack/react-router";
 import { useRef, useState, type SubmitEvent } from "react";
-import { Alert, Button, CopyButton, Dock, hint, iconLink, Loading, Screen, Status, TextArea, TextField, TopBar } from "@leanlang/ui";
+import { Alert, Button, CopyButton, Dock, hint, iconLink, Loading, Screen, Status, TextArea, TextField, TopBar } from "@learnlang/ui";
 import { VIDEO_LIMITS, type Video } from "../../../../packages/contracts/src/index.ts";
 import { isPending, lineAt } from "../../../../packages/core/src/index.ts";
 import { tabs } from "../features/nav/tabs.tsx";

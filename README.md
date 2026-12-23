@@ -1,4 +1,4 @@
-# LeanLang
+# LearnLang
 
 ## ตั้งค่าครั้งแรก
 
@@ -25,11 +25,9 @@ bun run check               # typecheck + test + ast-grep
 
 ## Deploy (ยังไม่เคยทำ)
 
-1. `wrangler d1 create leanlang` แล้วใส่ `database_id` ใน `apps/api/wrangler.jsonc`
+1. `wrangler d1 create lang-and-learn` แล้วใส่ `database_id` ใน `apps/api/wrangler.jsonc`
 2. `wrangler secret put` ทั้ง `GEMINI_API_KEY`, `AUTH_SECRET`, `SIGNUP_CODE`
-3. `bun run build`, `wrangler d1 migrations apply leanlang --remote`, `wrangler deploy`
+3. `bun run build`, `wrangler d1 migrations apply lang-and-learn --remote`, `wrangler deploy`
 4. สมัครบัญชีของตัวเองทันที แล้ววัดว่า sign-in ไม่เกิน CPU limit
 
 `reset-password` กับ production ใช้ `--remote`
-# lang-and-learn
-# lang-and-learn

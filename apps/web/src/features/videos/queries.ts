@@ -1,7 +1,7 @@
 import { useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { NewVideo, Video } from "../../../../../packages/contracts/src/index.ts";
-import type { VideoEdit } from "@leanlang/api/http";
-import { toast } from "@leanlang/ui";
+import type { VideoEdit } from "@learnlang/api/http";
+import { toast } from "@learnlang/ui";
 import { isPending } from "../../../../../packages/core/src/index.ts";
 import { client, SignedOutError, unwrap } from "../../api.ts";
 

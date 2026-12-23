@@ -1,5 +1,5 @@
 {
-  "name": "@leanlang/core",
+  "name": "@learnlang/core",
   "private": true,
   "type": "module",
   "exports": { ".": "./src/index.ts" }

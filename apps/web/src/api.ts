@@ -1,5 +1,5 @@
 import { treaty } from "@elysiajs/eden";
-import type { App } from "@leanlang/api/http";
+import type { App } from "@learnlang/api/http";
 
 export const client = treaty<App>(location.origin, { fetch: { credentials: "same-origin" } });
 

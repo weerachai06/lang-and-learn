@@ -115,7 +115,7 @@ Contrast ที่คำนวณแล้ว: ข้อความทุกค
 ## ใช้งาน
 
 ```tsx
-import { Button, Dock, Screen, TopBar } from "@leanlang/ui";
+import { Button, Dock, Screen, TopBar } from "@learnlang/ui";
 
 <Screen>
   <TopBar title="ชื่อหน้า" />
@@ -125,7 +125,7 @@ import { Button, Dock, Screen, TopBar } from "@leanlang/ui";
 
 ```css
 @import "tailwindcss";
-@import "@leanlang/ui/theme.css";   /* มี @source ให้ Tailwind เห็น class ใน package */
+@import "@learnlang/ui/theme.css";   /* มี @source ให้ Tailwind เห็น class ใน package */
 ```
 
 ## Feedback และ form

@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type SubmitEvent } from "react";
-import { Alert, button, Button, cardGrid, Dock, error, hint, iconLink, Loading, Screen, Section, Status, TextArea, TextField, TopBar } from "@leanlang/ui";
+import { Alert, button, Button, cardGrid, Dock, error, hint, iconLink, Loading, Screen, Section, Status, TextArea, TextField, TopBar } from "@learnlang/ui";
 import { VIDEO_LIMITS, type VideoSummary } from "../../../../packages/contracts/src/index.ts";
 import { readTranscript } from "../../../../packages/core/src/index.ts";
 import { clock } from "../features/videos/watch.tsx";

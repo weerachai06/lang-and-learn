@@ -3,7 +3,7 @@ import { createRootRoute, createRoute, createRouter, Outlet, RouterProvider } fr
 import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { LANGS, type Lang } from "../../../packages/contracts/src/index.ts";
-import { Screen, Status, Toaster, Alert } from "@leanlang/ui";
+import { Screen, Status, Toaster, Alert } from "@learnlang/ui";
 import { SignedOutError } from "./api.ts";
 import { ME, useMe } from "./features/auth/queries.ts";
 import { resetCall } from "./features/call/controller.ts";
@@ -17,7 +17,7 @@ import { Profile } from "./routes/profile.tsx";
 import { Share } from "./routes/share.tsx";
 import { VideoScreen } from "./routes/video.tsx";
 import { NewVideo, Videos } from "./routes/videos.tsx";
-import "@leanlang/ui/fonts";
+import "@learnlang/ui/fonts";
 import "./style.css";
 
 const readLang = (search: Record<string, unknown>): { lang?: Lang } => {

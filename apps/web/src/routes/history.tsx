@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { card, cardGrid, iconLink, Loading, Screen, SectionNav, TopBar } from "@leanlang/ui";
+import { card, cardGrid, iconLink, Loading, Screen, SectionNav, TopBar } from "@learnlang/ui";
 import type { Lang, SessionSummary } from "../../../../packages/contracts/src/index.ts";
 import { Transcript } from "../features/call/transcript-view.tsx";
 import { useHistory, useSession } from "../features/history/queries.ts";

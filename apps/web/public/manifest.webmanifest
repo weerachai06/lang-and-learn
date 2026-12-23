@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "LeanLang",
-  "short_name": "LeanLang",
+  "name": "LearnLang",
+  "short_name": "LearnLang",
   "description": "ฝึกพูดภาษาอังกฤษและเกาหลีกับ AI",
   "lang": "th",
   "start_url": "/",

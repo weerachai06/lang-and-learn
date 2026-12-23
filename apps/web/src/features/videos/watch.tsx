@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
-import { Button } from "@leanlang/ui";
+import { Button } from "@learnlang/ui";
 import type { CaptionLine } from "../../../../../packages/contracts/src/index.ts";
 import { YouTubePlayer, type PlayerHandle } from "./youtube-player.tsx";
 

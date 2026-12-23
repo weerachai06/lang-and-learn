@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Alert, Button, control, field, hint, Sheet, SheetClose, Switch } from "@leanlang/ui";
+import { Alert, Button, control, field, hint, Sheet, SheetClose, Switch } from "@learnlang/ui";
 import { hasLatin, pronounce } from "../../../../../packages/core/src/index.ts";
 import { callStore } from "../call/controller.ts";
 import { Mirror } from "./mirror.tsx";

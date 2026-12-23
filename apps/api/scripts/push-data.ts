@@ -42,7 +42,7 @@ console.log([...expected].map(([table, n]) => `${table} ${n}`).join(" · "));
 if (!flags.length && prompt("ย้ายขึ้น Cloudflare? พิมพ์ yes") !== "yes") process.exit(1);
 
 // The file holds password hashes, so it is private to this user and removed at once.
-const folder = mkdtempSync(join(tmpdir(), "leanlang-"));
+const folder = mkdtempSync(join(tmpdir(), "learnlang-"));
 try {
   const file = join(folder, "data.sql");
   writeFileSync(file, statements.join("\n"), { mode: 0o600 });

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type Ref, useImperativeHandle } from "react";
-import { Alert, link } from "@leanlang/ui";
+import { Alert, link } from "@learnlang/ui";
 
 export type PlayerHandle = { seek: (seconds: number) => void; pause: () => void };
 

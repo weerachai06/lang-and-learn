@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@leanlang/ui/theme.css";
+@import "@learnlang/ui/theme.css";
 
 /* The mouth drawing belongs to this app only. */
 :root {

@@ -1,5 +1,5 @@
 {
-  "name": "@leanlang/api",
+  "name": "@learnlang/api",
   "private": true,
   "type": "module",
   "exports": {

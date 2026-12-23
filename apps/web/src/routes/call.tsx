@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useSyncExternalStore } from "react";
-import { Status, Button, Dock, Screen, Switch, TopBar } from "@leanlang/ui";
+import { Status, Button, Dock, Screen, Switch, TopBar } from "@learnlang/ui";
 import { callStore, hangUp, startCall } from "../features/call/controller.ts";
 import { Waveform } from "../features/call/waveform.tsx";
 import { usePreferences } from "../features/preferences/queries.ts";

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
-import { Loading, Screen, TopBar } from "@leanlang/ui";
+import { Loading, Screen, TopBar } from "@learnlang/ui";
 import { client, unwrap } from "../api.ts";
 import { lineAt } from "../../../../packages/core/src/index.ts";
 import { Captions, WatchFrame } from "../features/videos/watch.tsx";
@@ -15,7 +15,7 @@ export function Share({ shareId }: { shareId: string }) {
 
   return (
     <Screen fixed wide>
-      <TopBar title={data?.title ?? "LeanLang"} />
+      <TopBar title={data?.title ?? "LearnLang"} />
       <Loading pending={video.isPending} error={video.isError ? "เปิด link นี้ไม่ได้ อาจพิมพ์ผิด หรือไม่มีวิดีโอนี้แล้ว" : undefined} />
       {data && (
         <WatchFrame videoId={data.id} player={player} onTime={(time) => setIndex(lineAt(data.lines, time))}>
