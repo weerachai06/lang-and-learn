@@ -12,6 +12,11 @@
   "durable_objects": { "bindings": [{ "name": "SESSION", "class_name": "SessionDO" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SessionDO"] }],
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@petch-dev.dev"] }],
+  "observability": {
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": true, "persist": true },
+    "traces": { "enabled": true, "head_sampling_rate": 1, "persist": true },
+    "issue_detection": { "enabled": false }
+  },
   // AUTH_SECRET, SIGNUP_CODE and GEMINI_API_KEY are secrets and are not set here.
   "vars": { "VOICE_MODEL": "models/gemini-4-live", "TEXT_MODEL": "gemini-3.6-flash" }
 }
